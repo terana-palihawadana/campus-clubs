@@ -1,0 +1,16 @@
+# Local development database. Production uses Neon.
+services:
+  db:                                     # service name
+    image: postgres:17                    # pinned major version; data directories are not compatible across majors
+    restart: unless-stopped               # restarts with Docker unless stopped manually
+    environment:                          # applied on first start only (initialises the data directory)
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: campus           # local-only credentials
+      POSTGRES_DB: campus_clubs           # database created on first start
+    ports:
+      - "5433:5432"                       # host:container; 5433 avoids clashing with a locally installed Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # persists data across container restarts and removal
+
+volumes:
+  pgdata:                                 # named volume managed by Docker
