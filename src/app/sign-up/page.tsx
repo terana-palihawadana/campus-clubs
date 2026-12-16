@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import Link from "next/link";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -58,6 +59,12 @@ export default function SignUpPage() {
             <Button type="submit" disabled={pending}>
               {pending ? "Creating account..." : "Sign up"}
             </Button>
+            <p className="text-sm text-muted-foreground">
+              Already have an account?{" "}
+              <Link href="/sign-in" className="underline">
+                Sign in
+              </Link>
+            </p>
           </form>
         </CardContent>
       </Card>
